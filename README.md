@@ -15,8 +15,10 @@ not affiliated with either company.
 
 ## Media
 
-The videos and large artwork are not stored in this repository. They are served
-by an external file host and referenced by absolute URL.
+The videos and large artwork are not stored in this repository. They live in a
+public Hugging Face dataset,
+[`maltsoup/gta6webport-media`](https://huggingface.co/datasets/maltsoup/gta6webport-media),
+and are referenced by absolute URL.
 
 After changing `media-map.json`, rebuild the two generated manifest lines:
 
