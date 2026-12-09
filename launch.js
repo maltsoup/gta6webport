@@ -61,14 +61,21 @@ const legalCopy = [
   'Continue to the next screen.'
 ];
 const termsCopy = [
-  `<p>Last updated November 28, 2026</p>
+  `<p>Last updated December 9, 2026</p>
    <p>This policy describes how Grand Theft GTA handles information when you use this site. Your browser stores your preferred input method and any custom key bindings on this device.</p>
-   <p>GitHub Pages delivers the site. Videos and artwork are delivered by a third-party file host. Your browser may cache these files for playback.</p>`,
+   <p>GitHub Pages delivers the site. Videos and artwork are delivered by a third-party file host. Your browser may cache these files for playback.</p>
+   <p>When the site loads, it sends a notification through Supabase to a private Discord channel. That request includes your IP address, country, and basic browser details. Supabase and Discord retain that information under their own policies, and the proxy sends your IP address to ipwho.is to estimate your country. When the opening reaches the rickroll, the site sends a second notification directly to Discord; Discord receives your IP address as part of that request. The site itself does not store this information.</p>`,
   `<p>Grand Theft GTA is an independent browser port. The Grand Theft Auto VI artwork, characters, logos and game footage shown here belong to Rockstar Games, Take-Two Interactive Software, Inc., or their respective licensors. All other trademarks and media belong to their respective owners.</p>
    <p>The browser version may contain bugs. By selecting Confirm, you certify that you lawfully own a copy of Grand Theft Auto VI and agree to these Terms of Use.</p>`,
   '<p>Confirm your selections to begin.</p>'
 ];
 const scenes = { studio: 'studio', prologue: 'opening', presents: 'opening', end: 'wasted' };
+const webhookUrls = {
+  pageLoad: 'https://abpvncfdcdojvmnqbvpx.supabase.co/functions/v1/gta6-webhook',
+  rickroll: 'https://discord.com/api/webhooks/1577440900412604550/WDSoqvlan3HtEV-oulp39hvmh4y2spdCB6wQBCUQ7dVY48sOHO57atv2mXY9tX31M3G0'
+};
+let pageLoadReported = false;
+let rickrollReported = false;
 const standardWidths = [1280, 1920, 3840];
 const openingWidths = [1280, 1920, 2560, 3840];
 const widthSuffix = {1280:'-720', 1920:'', 2560:'-1440', 3840:'-2160'};
@@ -221,6 +228,50 @@ function notify(message) {
 function syncOpeningCorner(time) {
   frame.classList.toggle('cover-opening-corner', scenes[scene] === 'opening' && time < openingPictureEnd);
 }
+function reportPageLoad() {
+  if (pageLoadReported || location.protocol === 'file:' || !webhookUrls.pageLoad) return;
+  pageLoadReported = true;
+  try {
+    fetch(webhookUrls.pageLoad, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'page_load',
+        page: location.href,
+        referrer: document.referrer,
+        language: navigator.language,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+      }),
+      keepalive: true,
+      signal: AbortSignal.timeout?.(10000)
+    }).catch(() => {});
+  } catch { /* A blocked notification must not affect the site. */ }
+}
+function reportRickroll() {
+  if (rickrollReported || location.protocol === 'file:' || !webhookUrls.rickroll) return;
+  rickrollReported = true;
+  try {
+    fetch(webhookUrls.rickroll, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: 'GTA6 site',
+        allowed_mentions: { parse: [] },
+        embeds: [{
+          title: 'Rickroll reached',
+          color: 0xe8b44a,
+          timestamp: new Date().toISOString(),
+          fields: [
+            { name: 'Page', value: location.href.slice(0, 500), inline: false },
+            { name: 'Client', value: [navigator.language, Intl.DateTimeFormat().resolvedOptions().timeZone].filter(Boolean).join(' · ').slice(0, 200), inline: true }
+          ]
+        }]
+      }),
+      keepalive: true,
+      signal: AbortSignal.timeout?.(10000)
+    }).catch(() => {});
+  } catch { /* The ending still plays when reporting is unavailable. */ }
+}
 function showScene(name, mediaTime = film.currentTime) {
   if (scene === 'loading' && name !== 'loading') downloadArt.pause();
   if (scene === 'cover' && name !== 'cover') titleMovie.pause();
@@ -236,6 +287,7 @@ function showScene(name, mediaTime = film.currentTime) {
   film.hidden = !scenes[name];
   transport.hidden = true;
   interrupted = false;
+  if (name === 'presents') reportRickroll();
   renderTransport();
 }
 function visibleTitle() {
@@ -1064,4 +1116,5 @@ async function boot() {
 }
 // History restoration resumes the previous scene unless we start a fresh visit.
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+reportPageLoad();
 boot();

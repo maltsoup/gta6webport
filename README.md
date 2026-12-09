@@ -29,6 +29,24 @@ node tools/build-media.mjs
 `launch.js` uses the manifest for playback. `media-worker.js` uses the same
 manifest to cache byte ranges and preload the opening cinematic.
 
+## Webhook proxy
+
+Page-load notifications go through the `gta6-webhook` Supabase Edge Function in
+`supabase/functions/gta6-webhook/`. It forwards the notification to Discord and
+adds the visitor's IP address, approximate country, and basic browser details.
+
+The function is deployed to the `personal-archive` project. To update it:
+
+```sh
+supabase functions deploy gta6-webhook --project-ref abpvncfdcdojvmnqbvpx --no-verify-jwt
+supabase secrets set DISCORD_WEBHOOK_URL='https://discord.com/api/webhooks/...' \
+  --project-ref abpvncfdcdojvmnqbvpx
+```
+
+The direct rickroll notification uses the webhook URL configured in
+`webhookUrls.rickroll` near the top of `launch.js`. That URL is public by
+design; use a dedicated webhook that can be rotated if needed.
+
 ## Local preview
 
 ```sh
