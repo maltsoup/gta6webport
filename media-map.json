@@ -1,0 +1,61 @@
+{
+  "site": "https://maltsoup.github.io/gta6webport/",
+  "revision": "github-2026-12-09",
+  "videos": {
+    "downloading-720.mp4": {
+      "url": "https://gta6webport.vercel.app/media/downloading-720.mp4",
+      "size": 25731812
+    },
+    "downloading.mp4": {
+      "url": "https://gta6webport.vercel.app/media/downloading.mp4",
+      "size": 52214894
+    },
+    "downloading-2160.mp4": {
+      "url": "https://gta6webport.vercel.app/media/downloading-2160.mp4",
+      "size": 152653793
+    },
+    "opening-720.mp4": {
+      "url": "https://gta6webport.vercel.app/media/opening-720.mp4",
+      "size": 187251601
+    },
+    "studio-720.mp4": {
+      "url": "https://gta6webport.vercel.app/media/studio-720.mp4",
+      "size": 11559553
+    },
+    "studio.mp4": {
+      "url": "https://gta6webport.vercel.app/media/studio.mp4",
+      "size": 22426947
+    },
+    "studio-2160.mp4": {
+      "url": "https://gta6webport.vercel.app/media/studio-2160.mp4",
+      "size": 63080899
+    },
+    "title-720.mp4": {
+      "url": "https://gta6webport.vercel.app/media/title-720.mp4",
+      "size": 4909479
+    },
+    "title.mp4": {
+      "url": "https://gta6webport.vercel.app/media/title.mp4",
+      "size": 9925139
+    },
+    "title-2160.mp4": {
+      "url": "https://gta6webport.vercel.app/media/title-2160.mp4",
+      "size": 19930216
+    },
+    "wasted-720.mp4": {
+      "url": "https://gta6webport.vercel.app/media/wasted-720.mp4",
+      "size": 1351738
+    },
+    "wasted.mp4": {
+      "url": "https://gta6webport.vercel.app/media/wasted.mp4",
+      "size": 2295984
+    }
+  },
+  "images": {
+    "cover.webp": "https://gta6webport.vercel.app/assets/cover.webp",
+    "cover-2160.webp": "https://gta6webport.vercel.app/assets/cover-2160.webp",
+    "downloading-still.webp": "https://gta6webport.vercel.app/assets/downloading-still.webp",
+    "download-logo.png": "https://gta6webport.vercel.app/assets/download-logo.png",
+    "GTGTA-graph.png": "https://gta6webport.vercel.app/assets/GTGTA-graph.png"
+  }
+}
