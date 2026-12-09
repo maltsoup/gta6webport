@@ -43,11 +43,22 @@ manifest points at a host.
 
 ## GitHub Pages
 
-The site is designed for a project page at
-`https://<user>.github.io/gta6webport/`. All paths are relative, and the web app
-manifest uses `start_url: "./"`.
+The site is served at <https://grandtheftgta.127broadband.net/>. The subdomain
+is configured by the `CNAME` file, and FreeDNS points an `A` record at GitHub
+Pages:
 
-To use a custom domain, add a `CNAME` file containing the domain and point the
-domain's DNS at GitHub Pages. GitHub Pages requires `A` records to
-`185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
-when the DNS provider does not support `CNAME` records.
+```text
+185.199.108.153
+```
+
+GitHub Pages recommends four `A` records for redundancy. The other three are
+`185.199.109.153`, `185.199.110.153` and `185.199.111.153`. A single record is
+enough for the site to work.
+
+The `maltsoup.github.io/gta6webport/` project URL redirects to the custom
+domain. All paths are relative, and the web app manifest uses
+`start_url: "./"`.
+
+To use a different custom domain, replace the contents of `CNAME` and point the
+domain's DNS at GitHub Pages. When the DNS provider does not support `CNAME`
+records, use the `A` records above.
