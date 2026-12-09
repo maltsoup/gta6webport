@@ -100,7 +100,7 @@ Deno.serve(async (req) => {
     username: 'GTA6 site',
     allowed_mentions: { parse: [] },
     embeds: [{
-      title: 'GTA6 site loaded',
+      title: 'GTA6 opening started',
       color: 0xe8b44a,
       timestamp: new Date().toISOString(),
       fields,

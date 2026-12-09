@@ -31,7 +31,7 @@ manifest to cache byte ranges and preload the opening cinematic.
 
 ## Webhook proxy
 
-Page-load notifications go through the `gta6-webhook` Supabase Edge Function in
+Opening-start notifications go through the `gta6-webhook` Supabase Edge Function in
 `supabase/functions/gta6-webhook/`. It forwards the notification to Discord and
 adds the visitor's IP address, approximate country, and basic browser details.
 

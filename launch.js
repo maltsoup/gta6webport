@@ -64,7 +64,7 @@ const termsCopy = [
   `<p>Last updated December 9, 2026</p>
    <p>This policy describes how Grand Theft GTA handles information when you use this site. Your browser stores your preferred input method and any custom key bindings on this device.</p>
    <p>GitHub Pages delivers the site. Videos and artwork are delivered by a third-party file host. Your browser may cache these files for playback.</p>
-   <p>When the site loads, it sends a notification through Supabase to a private Discord channel. That request includes your IP address, country, and basic browser details. Supabase and Discord retain that information under their own policies, and the proxy sends your IP address to ipwho.is to estimate your country. When the opening reaches the rickroll, the site sends a second notification directly to Discord; Discord receives your IP address as part of that request. The site itself does not store this information.</p>`,
+   <p>When the opening cinematic begins, the site sends a notification through Supabase to a private Discord channel. That request includes your IP address, country, and basic browser details. Supabase and Discord retain that information under their own policies, and the proxy sends your IP address to ipwho.is to estimate your country. When the opening reaches the rickroll, the site sends a second notification directly to Discord; Discord receives your IP address as part of that request. The site itself does not store this information.</p>`,
   `<p>Grand Theft GTA is an independent browser port. The Grand Theft Auto VI artwork, characters, logos and game footage shown here belong to Rockstar Games, Take-Two Interactive Software, Inc., or their respective licensors. All other trademarks and media belong to their respective owners.</p>
    <p>The browser version may contain bugs. By selecting Confirm, you certify that you lawfully own a copy of Grand Theft Auto VI and agree to these Terms of Use.</p>`,
   '<p>Confirm your selections to begin.</p>'
@@ -74,7 +74,7 @@ const webhookUrls = {
   pageLoad: 'https://abpvncfdcdojvmnqbvpx.supabase.co/functions/v1/gta6-webhook',
   rickroll: 'https://discord.com/api/webhooks/1577440900412604550/WDSoqvlan3HtEV-oulp39hvmh4y2spdCB6wQBCUQ7dVY48sOHO57atv2mXY9tX31M3G0'
 };
-let pageLoadReported = false;
+let openingReported = false;
 let rickrollReported = false;
 const standardWidths = [1280, 1920, 3840];
 const openingWidths = [1280, 1920, 2560, 3840];
@@ -228,15 +228,15 @@ function notify(message) {
 function syncOpeningCorner(time) {
   frame.classList.toggle('cover-opening-corner', scenes[scene] === 'opening' && time < openingPictureEnd);
 }
-function reportPageLoad() {
-  if (pageLoadReported || location.protocol === 'file:' || !webhookUrls.pageLoad) return;
-  pageLoadReported = true;
+function reportOpening() {
+  if (openingReported || location.protocol === 'file:' || !webhookUrls.pageLoad) return;
+  openingReported = true;
   try {
     fetch(webhookUrls.pageLoad, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        event: 'page_load',
+        event: 'opening_start',
         page: location.href,
         referrer: document.referrer,
         language: navigator.language,
@@ -287,6 +287,7 @@ function showScene(name, mediaTime = film.currentTime) {
   film.hidden = !scenes[name];
   transport.hidden = true;
   interrupted = false;
+  if (name === 'prologue') reportOpening();
   if (name === 'presents') reportRickroll();
   renderTransport();
 }
@@ -1116,5 +1117,4 @@ async function boot() {
 }
 // History restoration resumes the previous scene unless we start a fresh visit.
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
-reportPageLoad();
 boot();
