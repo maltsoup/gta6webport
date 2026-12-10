@@ -28,7 +28,7 @@
   <link rel="manifest" href="launch.webmanifest">
   <link rel="preload" href="assets/barlow-condensed-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/kumbh-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="launch.css?v=live-counts">
+  <link rel="stylesheet" href="launch.css?v=startup-note">
   <link rel="stylesheet" href="touch-controls.css?v=screen-edges">
   <script defer src="touch-controls.js"></script>
   <link rel="stylesheet" href="scenery.css">
@@ -44,7 +44,7 @@
   <script defer src="scroll-fade.js"></script>
   <script defer src="settings.js"></script>
   <script defer src="menu-audio.js"></script>
-  <script defer src="launch.js?v=opening-notify"></script>
+  <script defer src="launch.js?v=startup-note"></script>
 </head>
 <body>
   <svg class="pad-symbol-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -128,6 +128,12 @@
       <p id="fullscreen-help" role="status" hidden>For fullscreen on mobile, add Grand Theft GTA to your Home Screen, then open it from there.</p>
     </div>
   </main>
+  <dialog id="startup-note" aria-labelledby="startup-note-title" aria-describedby="startup-note-copy">
+    <button type="button" class="startup-note-close" data-startup-close aria-label="Close" autofocus><span aria-hidden="true">&times;</span></button>
+    <h2 id="startup-note-title">Made by Malt</h2>
+    <p id="startup-note-copy">For more stuff like this visit</p>
+    <a href="https://example.com" target="_blank" rel="noopener noreferrer">example.com</a>
+  </dialog>
   <dialog id="binding-dialog" aria-labelledby="binding-title" aria-describedby="binding-instructions">
     <h2 id="binding-title"></h2>
     <p id="binding-instructions" role="status" tabindex="-1"></p>

@@ -318,3 +318,19 @@ body:has(#rotate-screen[open]) #game{visibility:hidden}
 .notice-timer{display:flex;align-items:center;gap:12px;height:var(--nav-height);font:500 23px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-stroke:.12em #000}
 .notice-timer .loading-spinner{--diameter:36px}
 @media(prefers-reduced-motion:reduce){.notice-progress{animation:none;display:none}}
+/* Startup credit note */
+#startup-note{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:38px 40px 32px;border:1px solid #c9a0c3;border-radius:4px;background:linear-gradient(155deg,#402e4b 0%,#2c2035 45%,#211827 100%);color:#f8f5f8;box-shadow:0 30px 90px #000c,0 0 0 1px #0006;text-align:center;overflow:auto;-webkit-text-stroke:0}
+#startup-note::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#ff9cc4 22%,#ff9cc4 78%,transparent)}
+#startup-note::backdrop{background:#0b0710d9;backdrop-filter:blur(5px)}
+#startup-note[open]{animation:startup-note-in .32s cubic-bezier(.2,.8,.2,1) both}
+#startup-note h2{margin:0 0 14px;font:500 clamp(34px,4.6vw,44px)/1 "Barlow Condensed",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#fff3f8;text-shadow:0 2px 0 #0008}
+#startup-note p{margin:0 0 8px;font:400 16.5px/1.5 var(--sans-font);color:#e7dce9}
+#startup-note a{display:inline-block;padding:2px 2px 3px;color:#ffb1d1;font:600 20px/1.25 var(--sans-font);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+#startup-note a:hover,#startup-note a:focus-visible{color:#fff}
+#startup-note a:focus-visible{outline-offset:3px}
+.startup-note-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid #ffffff4d;border-radius:50%;background:#ffffff12;color:#fff;font:400 24px/1 var(--sans-font);-webkit-text-stroke:0}
+.startup-note-close:hover,.startup-note-close:focus-visible{background:#ffffff2b;color:#fff}
+.startup-note-close:focus-visible{outline-offset:2px}
+@keyframes startup-note-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#startup-note[open]{animation:none}}
+@media(max-width:520px){#startup-note{padding:34px 24px 28px}}

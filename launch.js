@@ -1117,4 +1117,15 @@ async function boot() {
 }
 // History restoration resumes the previous scene unless we start a fresh visit.
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+const startupNote = byId('startup-note');
+if (startupNote && !startupNote.open) {
+  startupNote.querySelector('[data-startup-close]').addEventListener('click', () => startupNote.close());
+  startupNote.addEventListener('keydown', event => event.stopPropagation());
+  startupNote.addEventListener('click', event => {
+    if (event.target !== startupNote) return;
+    const box = startupNote.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) startupNote.close();
+  });
+  startupNote.showModal();
+}
 boot();
